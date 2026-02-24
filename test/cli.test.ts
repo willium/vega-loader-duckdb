@@ -22,7 +22,7 @@ describe('vega-loader-duckdb CLI', () => {
     expect(() => parseArgs(
       ['--db', 'demo.duckdb', '--table', 'weather', '--sql', 'SELECT 1'],
       { readFile: () => '' }
-    )).toThrow('Use only one of --table/--view, --sql, or --query-file.');
+    )).toThrow('Use only one of --table, --sql, or --query-file.');
   });
 
   test('runCLI should output named dataset JSON', async () => {

@@ -82,7 +82,7 @@ bun run src/cli.ts --help
 npx vega-loader-duckdb --db ./data.duckdb --table weather
 ```
 
-This prints row JSON (`[...]`) to stdout. `--view` is an alias for `--table`.
+This prints row JSON (`[...]`) to stdout.
 
 ### Query with SQL
 

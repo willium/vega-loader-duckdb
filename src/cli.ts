@@ -27,12 +27,11 @@ type ConnectionWithAll = DuckDBConnectionLike & {
 };
 
 const HELP_TEXT = `Usage:
-  vega-loader-duckdb --db <file.duckdb> (--table <name> | --view <name> | --sql <query> | --query-file <file.sql>) [options]
+  vega-loader-duckdb --db <file.duckdb> (--table <name> | --sql <query> | --query-file <file.sql>) [options]
 
 Options:
   -d, --db <path>         DuckDB database file path.
   -t, --table <name>      Table or view name to query (expands to SELECT * FROM "<name>").
-  -v, --view <name>       View name alias for --table.
   -q, --sql <query>       SQL query text.
   -f, --query-file <path> Path to a .sql file.
   -n, --name <dataset>    Wrap output for Vega as { "name": dataset, "values": [...] }.
@@ -91,7 +90,7 @@ export function parseArgs(argv: string[], io: Pick<IO, 'readFile'>): ParsedArgs 
       continue;
     }
 
-    if (arg === '--table' || arg === '-t' || arg === '--view' || arg === '-v') {
+    if (arg === '--table' || arg === '-t') {
       tableName = readValue(arg, i);
       i += 1;
       continue;
@@ -141,10 +140,10 @@ export function parseArgs(argv: string[], io: Pick<IO, 'readFile'>): ParsedArgs 
   const selectors = [typeof sql === 'string', typeof queryFile === 'string', typeof tableName === 'string']
     .filter(Boolean).length;
   if (selectors === 0) {
-    throw new Error('Provide one of --table/--view, --sql, or --query-file.');
+    throw new Error('Provide one of --table, --sql, or --query-file.');
   }
   if (selectors > 1) {
-    throw new Error('Use only one of --table/--view, --sql, or --query-file.');
+    throw new Error('Use only one of --table, --sql, or --query-file.');
   }
 
   if (queryFile) {

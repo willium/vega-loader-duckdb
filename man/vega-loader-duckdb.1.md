@@ -7,7 +7,7 @@
 ## SYNOPSIS
 
 ```text
-vega-loader-duckdb --db <file.duckdb> (--table <name> | --view <name> | --sql <query> | --query-file <file.sql>) [options]
+vega-loader-duckdb --db <file.duckdb> (--table <name> | --sql <query> | --query-file <file.sql>) [options]
 ```
 
 ## DESCRIPTION
@@ -29,8 +29,7 @@ With `--name`, output is a Vega `data` entry object:
 ## OPTIONS
 
 - `-d, --db <path>`: DuckDB database file path. Required.
-- `-t, --table <name>`: Table name to query; expands to `SELECT * FROM "<name>"`.
-- `-v, --view <name>`: View name alias for `--table`.
+- `-t, --table <name>`: Table or view name to query; expands to `SELECT * FROM "<name>"`.
 - `-q, --sql <query>`: SQL query text.
 - `-f, --query-file <path>`: Path to file containing SQL query text.
 - `-n, --name <dataset>`: Wrap result as `{ "name": dataset, "values": rows }`.
@@ -39,14 +38,14 @@ With `--name`, output is a Vega `data` entry object:
 - `--pretty`: Pretty-print JSON.
 - `-h, --help`: Show usage information.
 
-Exactly one of `--table`, `--view`, `--sql`, or `--query-file` must be provided.
+Exactly one of `--table`, `--sql`, or `--query-file` must be provided.
 
 ## EXAMPLES
 
 Query a view and write rows to stdout:
 
 ```bash
-npx vega-loader-duckdb --db ./data.duckdb --view monthly_weather
+npx vega-loader-duckdb --db ./data.duckdb --table monthly_weather
 ```
 
 Query SQL from file and write named dataset JSON:
