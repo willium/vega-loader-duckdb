@@ -11,6 +11,9 @@
   "license": "BSD-3-Clause",
   "author": "Vega Contributors",
   "type": "module",
+  "bin": {
+    "vega-loader-duckdb": "./dist/cli.js"
+  },
   "types": "./dist/index.d.ts",
   "exports": {
     "types": "./dist/index.d.ts",
@@ -30,6 +33,7 @@
     "@uwdata/flechette": "^2.0.1"
   },
   "devDependencies": {
+    "@types/node": "^24.4.0",
     "duckdb": "^1.4.4",
     "typescript": "^5.9.2"
   }

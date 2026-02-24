@@ -58,6 +58,88 @@ const spec = {
 };
 ```
 
+## CLI
+
+The package includes a CLI that runs DuckDB queries and emits JSON for Vega or Vega-Lite workflows.
+
+### Install / run
+
+With local install:
+
+```bash
+npx vega-loader-duckdb --help
+```
+
+Direct from source checkout:
+
+```bash
+bun run src/cli.ts --help
+```
+
+### Query a table or view
+
+```bash
+npx vega-loader-duckdb --db ./data.duckdb --table weather
+```
+
+This prints row JSON (`[...]`) to stdout. `--view` is an alias for `--table`.
+
+### Query with SQL
+
+```bash
+npx vega-loader-duckdb --db ./data.duckdb --sql "SELECT city, avg(temp) AS t FROM weather GROUP BY city"
+```
+
+Or from a file:
+
+```bash
+npx vega-loader-duckdb --db ./data.duckdb --query-file ./query.sql
+```
+
+### Emit a Vega `data` object with `name`
+
+```bash
+npx vega-loader-duckdb --db ./data.duckdb --table weather --name weather_data --pretty
+```
+
+Output shape:
+
+```json
+{
+  "name": "weather_data",
+  "values": [
+    { "city": "Chicago", "temp": 12.1 }
+  ]
+}
+```
+
+### Write to a file
+
+```bash
+npx vega-loader-duckdb --db ./data.duckdb --table weather --out ./weather.json
+```
+
+### Vega-Lite and Vega CLI flow (`vl2vg`, `vl2svg`, `vl2png`, ...)
+
+For command-line rendering with `vl2*`/`vg2*`, pre-materialize data first:
+
+```bash
+npx vega-loader-duckdb --db ./data.duckdb --table weather --out ./weather.json
+```
+
+Then reference it in your spec via `data.url` or paste the rows into `data.values`, and run:
+
+```bash
+npx vl2svg spec.vl.json > spec.svg
+```
+
+This approach works for both Vega and Vega-Lite CLI tooling.
+
+### Runtime loader vs CLI materialization
+
+- Runtime loader path: use `format.type = "duckdb"` plus `formats('duckdb', duckdb)` in Vega runtime.
+- CLI path: emits materialized rows JSON, so specs can use regular JSON input and do not require loader registration.
+
 ## API Reference
 
 <a name="duckdb" href="#duckdb">#</a>
@@ -81,6 +163,10 @@ Runs a DuckDB query using `arrowIPCStream` (preferred) or `arrowIPCAll` and retu
 <b>query</b>(<i>connection</i>, <i>sql</i>, <i>params</i>, <i>options</i>)
 
 Runs a query and returns decoded row objects.
+
+## CLI Reference
+
+A man-page style CLI reference is available at `man/vega-loader-duckdb.1.md`.
 
 ## Making a release
 
