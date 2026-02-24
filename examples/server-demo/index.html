@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>vega-loader-duckdb demo</title>
+    <style>
+      body {
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        margin: 24px;
+      }
+      #view {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 8px;
+        max-width: 760px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>vega-loader-duckdb demo</h1>
+    <p>DuckDB query on the server, Arrow IPC over HTTP, parsed in Vega using <code>format.type = \"duckdb\"</code>.</p>
+    <div id="view"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script type="module">
+      import duckdb from '/vega-loader-duckdb.js';
+
+      const spec = {
+        "$schema": "https://vega.github.io/schema/vega/v5.json",
+        "width": 640,
+        "height": 280,
+        "padding": 8,
+        "data": [
+          {
+            "name": "weather",
+            "url": "/data.arrow",
+            "format": {"type": "duckdb"}
+          }
+        ],
+        "scales": [
+          {
+            "name": "x",
+            "type": "point",
+            "domain": {"data": "weather", "field": "date"},
+            "range": "width"
+          },
+          {
+            "name": "y",
+            "type": "linear",
+            "domain": {"data": "weather", "field": "precipitation"},
+            "nice": true,
+            "zero": true,
+            "range": "height"
+          }
+        ],
+        "axes": [
+          {"orient": "bottom", "scale": "x", "labelAngle": -30},
+          {"orient": "left", "scale": "y"}
+        ],
+        "marks": [
+          {
+            "type": "line",
+            "from": {"data": "weather"},
+            "encode": {
+              "update": {
+                "x": {"scale": "x", "field": "date"},
+                "y": {"scale": "y", "field": "precipitation"},
+                "stroke": {"value": "#d1495b"},
+                "strokeWidth": {"value": 2}
+              }
+            }
+          },
+          {
+            "type": "symbol",
+            "from": {"data": "weather"},
+            "encode": {
+              "update": {
+                "x": {"scale": "x", "field": "date"},
+                "y": {"scale": "y", "field": "precipitation"},
+                "size": {"value": 80},
+                "fill": {"value": "#edae49"}
+              }
+            }
+          }
+        ]
+      };
+
+      if (typeof vega.formats === "function") {
+        vega.formats("duckdb", duckdb);
+      } else {
+        vega.format = vega.format || {};
+        vega.format.duckdb = duckdb;
+      }
+
+      const runtime = vega.parse(spec);
+      const loader = vega.loader({
+        baseURL: window.location.origin
+      });
+
+      new vega.View(runtime, {
+        container: "#view",
+        renderer: "canvas",
+        hover: true,
+        loader
+      }).runAsync();
+    </script>
+  </body>
+</html>

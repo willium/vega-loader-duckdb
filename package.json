@@ -1,0 +1,36 @@
+{
+  "name": "vega-loader-duckdb",
+  "version": "0.1.0",
+  "description": "DuckDB Arrow IPC loader utilities for Vega.",
+  "keywords": [
+    "vega",
+    "loader",
+    "duckdb",
+    "arrow"
+  ],
+  "license": "BSD-3-Clause",
+  "author": "Vega Contributors",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "types": "./dist/index.d.ts",
+    "default": "./dist/index.js"
+  },
+  "unpkg": "dist/index.js",
+  "jsdelivr": "dist/index.js",
+  "repository": "vega/vega-loader-duckdb",
+  "scripts": {
+    "build": "rm -rf dist build && tsc -p tsconfig.json && bun build ./src/index.ts --target=browser --format=esm --outfile=./build/vega-loader-duckdb.js",
+    "test": "bun test",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "predemo": "npm run build",
+    "demo": "bun run examples/server-demo/server.ts"
+  },
+  "dependencies": {
+    "@uwdata/flechette": "^2.0.1"
+  },
+  "devDependencies": {
+    "duckdb": "^1.4.4",
+    "typescript": "^5.9.2"
+  }
+}
